@@ -15,7 +15,7 @@
 <!-- showcase:badges:start -->
 ![Language Python](https://img.shields.io/badge/language-Python-1E3A8A)
 ![Agent skill](https://img.shields.io/badge/agent%20skill-Claude%20%7C%20Codex-005ADD)
-![License MIT](https://img.shields.io/badge/license-MIT-64748B)
+![License MIT](https://img.shields.io/badge/license-MIT-green)
 <!-- showcase:badges:end -->
 
 <!-- showcase:tagline:start -->
