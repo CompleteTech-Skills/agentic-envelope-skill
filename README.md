@@ -27,6 +27,9 @@
 
 ---
 
+![Providers CompleteTech](https://img.shields.io/badge/providers-CompleteTech-8A2BE2)
+![Format PDF](https://img.shields.io/badge/format-PDF-B91C1C)
+
 **A CompleteTech LLC envelope generator - from mailing details to branded, printable #10 addressed envelopes.**
 
 
