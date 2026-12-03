@@ -27,6 +27,8 @@
 
 ---
 
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
+
 ![Providers CompleteTech](https://img.shields.io/badge/providers-CompleteTech-8A2BE2)
 ![Format PDF](https://img.shields.io/badge/format-PDF-B91C1C)
 
