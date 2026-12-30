@@ -9,10 +9,12 @@ import tempfile
 import unittest
 import zlib
 from pathlib import Path
+from typing import cast
 from unittest import mock
 
 from reportlab.lib import colors
 from reportlab.lib.units import inch
+from reportlab.pdfgen import canvas as pdf_canvas
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
@@ -260,7 +262,14 @@ class EnvelopeRenderingTests(unittest.TestCase):
 
             rec = RecordingCanvas("ignored.pdf")
             pal = env.palette(_synthetic_context()["branding"])
-            env.draw_logo_badge(rec, 10, 20, 36, {"logo_path": str(logo_file), "logo_monogram": "XY"}, pal)
+            env.draw_logo_badge(
+                cast(pdf_canvas.Canvas, rec),
+                10,
+                20,
+                36,
+                {"logo_path": str(logo_file), "logo_monogram": "XY"},
+                pal,
+            )
 
             self.assertEqual(len(rec.images), 1)
             self.assertEqual(rec.centred_strings, [])
@@ -282,7 +291,7 @@ class EnvelopeRenderingTests(unittest.TestCase):
                 with self.subTest(case=label):
                     rec = RecordingCanvas("ignored.pdf")
                     branding = {"logo_monogram": "AB", **extra}
-                    env.draw_logo_badge(rec, 10, 20, 36, branding, pal)
+                    env.draw_logo_badge(cast(pdf_canvas.Canvas, rec), 10, 20, 36, branding, pal)
                     self.assertEqual(rec.images, [])
                     self.assertIn("AB", [text for _, _, text in rec.centred_strings])
 
@@ -297,7 +306,7 @@ class EnvelopeRenderingTests(unittest.TestCase):
         for label, branding, expected in cases:
             with self.subTest(case=label):
                 rec = RecordingCanvas("ignored.pdf")
-                env.draw_logo_badge(rec, 0, 0, 36, branding, pal)
+                env.draw_logo_badge(cast(pdf_canvas.Canvas, rec), 0, 0, 36, branding, pal)
                 self.assertIn(expected, [text for _, _, text in rec.centred_strings])
 
     def test_palette_fallback_for_invalid_hex_colors(self) -> None:
