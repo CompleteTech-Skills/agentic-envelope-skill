@@ -20,7 +20,9 @@ The ClawHub bundle is intended to include text-based skill material only:
 
 `.clawhubignore` excludes binary and generated assets from the publish candidate, including PDFs, PNG previews, DOCX files, fonts, logos, `preview/`, `output/`, caches, virtual environments, local env files, and temporary files.
 
-Those files remain part of the GitHub repository for brand presentation, examples, local demos, and generated artifact previews. They are not part of the ClawHub text bundle.
+The checkout-only quality validator, `scripts/validate_quality.py`, is also excluded. Run it from a full repository checkout, where it can inspect the source tree and use the development tools. The GitHub quality workflow runs the same validator on pushes and pull requests. It is not available inside an installed ClawHub bundle.
+
+The excluded binary and generated assets remain part of the GitHub repository for brand presentation, examples, local demos, and generated artifact previews. They are not part of the ClawHub text bundle.
 
 ## License And Brand Boundary
 
@@ -52,6 +54,8 @@ python3 -m unittest discover -s tests -p 'test_text_bundle_workflow.py' -v
 ```
 
 That test stages only runtime files and documented example inputs in a temporary directory, then runs the generator there with the bundled configuration and example override. When the binary logo is omitted, generation should still succeed and create a nonempty PDF at the requested destination; the PDF is generated without the logo. The test also checks that a missing required override fails without creating a PDF.
+
+The shared package contract test includes `file:///etc/passwd` as a synthetic rejected-link fixture. The test checks that this URI is rejected and never reads the referenced path.
 
 ## Publishing
 
