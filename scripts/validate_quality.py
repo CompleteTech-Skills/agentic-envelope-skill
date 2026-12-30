@@ -236,6 +236,14 @@ def assert_dependency(openclaw: dict[str, Any], package: str) -> None:
         raise RuntimeError(f"metadata.openclaw.install must declare {package}")
 
 
+def validate_homepage(homepage: object) -> None:
+    canonical_homepage = "https://github.com/CompleteTech-Skills/agentic-envelope-skill"
+    if homepage != canonical_homepage:
+        raise RuntimeError(
+            "metadata.openclaw.homepage must match the canonical skill repository"
+        )
+
+
 def package_name(spec: str) -> str:
     return re.split(r"[<>=!~]", spec, 1)[0].strip().lower()
 
@@ -255,9 +263,7 @@ def validate_clawhub_bundle() -> None:
         raise RuntimeError(f"version is not semver: {version}")
     if openclaw.get("skillKey") != name:
         raise RuntimeError("metadata.openclaw.skillKey must match name")
-    homepage = openclaw.get("homepage")
-    if not homepage or not str(homepage).startswith("https://github.com/CompleteTech-LLC/"):
-        raise RuntimeError("metadata.openclaw.homepage must point to the CompleteTech GitHub repo")
+    validate_homepage(openclaw.get("homepage"))
     requires = openclaw.get("requires") or {}
     bins = requires.get("bins") or []
     if list(ROOT.glob("*.py")) or list((ROOT / "scripts").glob("*.py")):

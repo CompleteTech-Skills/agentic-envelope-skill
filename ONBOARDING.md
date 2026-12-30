@@ -4,7 +4,7 @@
 
 **CompleteTech LLC Skills** — Addressed envelopes and delivery packaging.
 
-[Overview](README.md) · [Agent instructions](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Skill library](https://github.com/CompleteTech-LLC/agentic-services-orchestrator-skill/blob/main/references/skill-family.md)
+[Overview](README.md) · [Agent instructions](SKILL.md) · [Contributing](CONTRIBUTING.md) · [Skill library](https://github.com/CompleteTech-Skills/agentic-services-orchestrator-skill/blob/main/references/skill-family.md)
 
 ## 1. Choose the right skill
 
@@ -12,10 +12,10 @@ This is a `config-generator`. Its install/activation key is **`agentic-envelope-
 
 ## 2. Get a full checkout and prepare Python
 
-Python 3.12 is the shared CI baseline. Git is needed only for cloning. The full GitHub checkout includes the existing brand assets; text-only registry packages can omit binary logos/previews and are not the target of the checkout validator.
+Python 3.12 is the shared CI baseline. Git is needed only for cloning. The full GitHub checkout includes the existing brand assets. Text-only installs can omit the binary logo; the generator then uses the configured `logo_monogram` (default `CT`) as its logo badge.
 
 ```bash
-git clone https://github.com/CompleteTech-LLC/agentic-envelope-skill.git agentic-envelope-skill
+git clone https://github.com/CompleteTech-Skills/agentic-envelope-skill.git agentic-envelope-skill
 cd agentic-envelope-skill
 python3 -m venv .venv
 . .venv/bin/activate
@@ -30,10 +30,10 @@ On Windows PowerShell, create the environment with `py -3 -m venv .venv`, then u
 Run from the skill root. The commands below use bundled synthetic/example inputs, not client data. They can replace an earlier demonstration at the same output path; choose a new filename when retaining prior output.
 
 ```bash
-python generate_envelope.py --config config.ini examples/northwind_address.ini --out output/onboarding-demo.pdf
+python generate_envelope.py --config config.ini examples/northwind_address.ini --out output/onboarding-demo-2.pdf
 ```
 
-A demonstration addressed envelope appears at `output/onboarding-demo.pdf`. Check the recipient block, return address and print-at-100-percent instructions before any real mailing. Rendering does not buy postage or authorize delivery.
+A demonstration addressed envelope appears at `output/onboarding-demo-2.pdf`. Check the recipient block, return address and print-at-100-percent instructions before any real mailing. Rendering does not buy postage or authorize delivery.
 
 Open the generated output and inspect page breaks, tables, logo, text and any remaining placeholders. Package validation checks structure; it does not certify visual quality or factual correctness. Committed previews in `assets/examples/` are references, not destinations for your first run.
 

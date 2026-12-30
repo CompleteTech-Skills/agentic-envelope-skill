@@ -1,11 +1,11 @@
 ---
 name: agentic-envelope-skill
-description: Generate branded CompleteTech LLC printable #10 addressed envelope PDFs and delivery packages with sender, recipient, optional attention line, postage box text, return-address toggle, logo, brand palette, attachment manifests, filenames, recipient metadata, and delivery-readiness checks. Use when Codex needs to package contracts, certificates, invoices, proposals, notices, or other CompleteTech artifacts for mailing or external delivery.
+description: "Generate branded CompleteTech LLC #10 envelope PDFs or prepare delivery packaging for verified artifacts. Use when creating an addressed envelope, organizing attachments for mailing or external delivery, or checking delivery readiness for contracts, certificates, invoices, proposals, and notices."
 version: 1.0.3
 metadata:
   openclaw:
     skillKey: agentic-envelope-skill
-    homepage: https://github.com/CompleteTech-LLC/agentic-envelope-skill
+    homepage: https://github.com/CompleteTech-Skills/agentic-envelope-skill
     requires:
       bins:
         - python3
@@ -28,10 +28,11 @@ This skill owns packaging, addressed envelopes, recipient metadata, attachment l
 
 ## Resource Guide
 
-- `generate_envelope.py` - self-contained envelope generator.
-- `config.ini` - provider, recipient, branding, and envelope defaults.
-- `examples/client_address_override.ini` - recipient address override example.
-- `assets/logo.png` - envelope header logo.
+- `generate_envelope.py` and `config.ini` are bundled runtime inputs.
+- `examples/client_address_override.ini` and `examples/northwind_address.ini` are bundled synthetic override inputs.
+- `assets/logo.png` is checkout artwork used by the default branding config. It may be absent from text-only installs; the generator then draws the configured `logo_monogram` (`CT`) as a fallback.
+- `output/` is a generated-output location. Choose a new `--out` path for each run; it is not a bundled input.
+- Source documents and proofs belong to their authoring skills. Use `agentic-security-review-skill` to review sensitive attachments and external-action workflows before packaging them.
 
 ## Runtime Permissions
 
@@ -56,11 +57,21 @@ Provider return address, branding, postage box text, and print-layout defaults c
 
 ## Outputs
 
-- Envelope PDF path when physical mailing is requested.
-- Attachment/package manifest with artifact names, recipients, and intended delivery mode.
-- Recommended filenames for generated artifacts when useful.
-- Missing recipient, address, attachment, or approval facts.
-- Delivery-readiness note: draft, ready for review, approved to send, or blocked.
+The CLI and the agent produce separate results:
+
+- The `generate_envelope.py` CLI writes one envelope PDF to the selected `--out` path (or `output/addressed_envelope.pdf` by default). It does not create an attachment manifest or approve delivery.
+- The agent returns delivery-package notes in its response: an attachment manifest with verified artifact paths, recipient, delivery mode, approval status, and missing facts; suggested filenames when useful; and a readiness state of draft, ready for review, approved to send, or blocked. Do not represent these notes as a generated file unless the user separately asks for one.
+
+Example when approval is missing:
+
+```text
+Delivery readiness: blocked
+Recipient: Northwind Trading Co.
+Attachments: northwind_agreement.pdf
+Approval status: not provided
+Missing facts: approval from the designated owner
+Next step: obtain and verify approval before external delivery
+```
 
 ## Quality Rules
 
@@ -71,21 +82,31 @@ Provider return address, branding, postage box text, and print-layout defaults c
 
 ## How to Run
 
+From the skill root, use a bundled synthetic override and a fresh output path:
+
 ```bash
-pip install -r requirements.txt
 python generate_envelope.py \
   --config config.ini examples/client_address_override.ini \
-  --out output/acme_envelope.pdf
+  --out output/client-envelope-run-01.pdf
+```
+
+For the bundled Northwind example, choose another fresh path:
+
+```bash
+python generate_envelope.py \
+  --config config.ini examples/northwind_address.ini \
+  --out output/northwind-envelope-run-01.pdf
 ```
 
 ## Agent Operating Guidance
 
 1. Confirm or collect the recipient organization/name and full mailing address.
-2. Create or update an override INI instead of editing source defaults for one-off recipients.
-3. Run `generate_envelope.py --config config.ini <override.ini> --out output/<recipient_slug>_envelope.pdf`.
+2. Create or update an override INI instead of editing source defaults for one-off recipients. For a demonstration, use a bundled override as shown above.
+3. Run `generate_envelope.py` with verified config inputs and a fresh `--out` path. The CLI output is only the envelope PDF.
 4. Use `--no-return-address` only when the user asks to omit the sender address.
-5. If packaging multiple artifacts, return a manifest with artifact path, recipient, delivery mode, approval status, and missing facts.
-6. Return the generated PDF path and remind the user to print at 100% scale when physical mailing is requested.
+5. For attachment packaging, prepare manifest and readiness notes separately in the response. Record artifact paths, recipient, delivery mode, approval status, and missing facts. Never infer approval from a rendered PDF or a complete manifest.
+6. Do not package sensitive attachments for external delivery until the recipient and approval status are verified and the sensitive attachment review has been completed.
+7. Return the generated PDF path and remind the user to print at 100% scale when physical mailing is requested. A generated PDF does not authorize mailing or any other external action.
 
 ## Network Boundary
 
