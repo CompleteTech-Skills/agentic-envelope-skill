@@ -1,4 +1,5 @@
 # ClawHub accepts text-based skill bundles. Keep generated/binary assets in GitHub only.
+# Image, document, notebook, and font assets stay in GitHub for previews and local use.
 *.png
 *.jpg
 *.jpeg
@@ -12,9 +13,11 @@
 *.woff
 *.woff2
 
+# Exclude generated previews and output artifacts.
 preview/
 output/
 
+# Exclude Python bytecode and tool caches.
 __pycache__/
 *.py[cod]
 *$py.class
@@ -22,18 +25,25 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
+# Exclude virtual environments from local development.
 .venv/
 venv/
 env/
 ENV/
 
+# Exclude environment files and local credentials from published bundles.
 .env
 .env.*
 secrets.json
+*secret*.json
 *_secret.ini
 *_local.ini
+
+# Exclude temporary files and the checkout-only quality validator.
 *.tmp
 scripts/validate_quality.py
+
+# Exclude operating-system metadata files.
 .DS_Store
 Thumbs.db
 desktop.ini

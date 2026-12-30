@@ -10,7 +10,7 @@ The ClawHub bundle is intended to include text-based skill material only:
 - `agents/openai.yaml`
 - `pyproject.toml`
 - `.github/workflows/quality.yml`
-- `scripts/*.py`
+- `scripts/validate_package.py` and `scripts/README.md`
 - `references/` text files, schemas, catalogs, and examples
 - `examples/` text inputs such as `.ini` files or README placeholders
 - `assets/diagrams/*.mmd`
@@ -19,6 +19,8 @@ The ClawHub bundle is intended to include text-based skill material only:
 ## Excluded From ClawHub
 
 `.clawhubignore` excludes binary and generated assets from the publish candidate, including PDFs, PNG previews, DOCX files, fonts, logos, `preview/`, `output/`, caches, virtual environments, local env files, and temporary files.
+
+The checkout-only quality validator, `scripts/validate_quality.py`, is also excluded. Run it from a full repository checkout, where it can inspect the source tree and use the development tools. The GitHub quality workflow runs the same validator on pushes and pull requests. It is not available inside an installed ClawHub bundle.
 
 Those files remain part of the GitHub repository for brand presentation, examples, local demos, and generated artifact previews. They are not part of the ClawHub text bundle.
 
@@ -38,13 +40,15 @@ Runtime requirements are declared in `SKILL.md` under `metadata.openclaw`.
 
 ## Local Readiness Check
 
-Run before publishing:
+Run from a full repository checkout before publishing:
 
 ```bash
 python3 scripts/validate_quality.py
 ```
 
 The validator checks lint, Python compilation, structured-file parsing, Mermaid rendering, smoke tests, Pyright where configured, and ClawHub bundle readiness. It does not publish to ClawHub.
+
+The shared package contract test includes `file:///etc/passwd` as a synthetic rejected-link fixture. The test checks that this URI is rejected and never reads the referenced path.
 
 ## Publishing
 
