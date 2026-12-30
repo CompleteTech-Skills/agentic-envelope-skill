@@ -4,7 +4,7 @@
 
 - Recipient: Morgan Reyes, General Counsel
 - Organization: Northwind Trading Co.
-- Address: 410 Market Street, Suite 800, Pittsburgh, PA 15222
+- Address: 240 Harbor Point Blvd, Suite 700, Seattle, WA 98121
 
 ## Package Manifest
 
